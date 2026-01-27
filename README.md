@@ -66,12 +66,11 @@ This project demonstrates extensive DOM manipulation:
 **Prerequisites:** Any modern web browser (Chrome, Firefox, Edge, Safari)
 
 **Steps:**
-1. Download/clone the project
-2. Open `index.html` in your browser (double-click or right-click → Open with)
-3. Set your monthly budget and savings goal, click "Save Settings"
-4. Add transactions by selecting type, entering amount, choosing category, and clicking "Add Transaction"
-5. View real-time updates in summary cards, graphs, and insights
-6. Data persists automatically - refresh to verify
+1. Go to link :- https://articfoxharsh.github.io/web-dev-endterm-project/
+2. Set your monthly budget and savings goal, click "Save Settings"
+3. Add transactions by selecting type, entering amount, choosing category, and clicking "Add Transaction"
+4. View real-time updates in summary cards, graphs, and insights
+5. Data persists automatically - refresh to verify
 
 ---
 
