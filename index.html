@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Smart Personal Finance Tracker - Manage your income, expenses, and savings goals">
+    <title>Smart Finance Tracker | Manage Your Money</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+   
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">💰 Smart Finance Tracker</h1>
+            <p class="tagline">Take control of your financial future</p>
+        </div>
+    </header>
+
+    
+    <main class="container">
+        
+        <section class="summary-section">
+            <div class="card summary-card income-card">
+                <div class="card-icon">📈</div>
+                <div class="card-content">
+                    <h3>Total Income</h3>
+                    <p class="amount" id="total-income">₹0.00</p>
+                </div>
+            </div>
+
+            <div class="card summary-card expense-card">
+                <div class="card-icon">📉</div>
+                <div class="card-content">
+                    <h3>Total Expenses</h3>
+                    <p class="amount" id="total-expenses">₹0.00</p>
+                </div>
+            </div>
+
+            <div class="card summary-card balance-card">
+                <div class="card-icon">💵</div>
+                <div class="card-content">
+                    <h3>Current Balance</h3>
+                    <p class="amount" id="current-balance">₹0.00</p>
+                </div>
+            </div>
+
+            <div class="card summary-card savings-card">
+                <div class="card-icon">🎯</div>
+                <div class="card-content">
+                    <h3>Monthly Savings</h3>
+                    <p class="amount" id="monthly-savings">₹0.00</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="settings-section">
+            <div class="card settings-card">
+                <h2>💡 Budget & Savings Goals</h2>
+                <div class="settings-grid">
+                    <div class="setting-item">
+                        <label for="monthly-budget">Monthly Budget (₹)</label>
+                        <input type="number" id="monthly-budget" placeholder="e.g., 50000" min="0">
+                    </div>
+                    <div class="setting-item">
+                        <label for="saving-goal">Saving Goal (₹)</label>
+                        <input type="number" id="saving-goal" placeholder="e.g., 10000" min="0">
+                    </div>
+                    <div class="setting-item full-width">
+                        <button class="btn btn-primary" id="save-settings-btn">Save Settings</button>
+                    </div>
+                </div>
+
+                <div class="spending-insights" id="spending-insights">
+                    <div class="insight-item">
+                        <span class="insight-label">Remaining Budget:</span>
+                        <span class="insight-value" id="remaining-budget">₹0.00</span>
+                    </div>
+                    <div class="insight-item">
+                        <span class="insight-label">Safe Daily Spending:</span>
+                        <span class="insight-value" id="safe-daily-spending">₹0.00</span>
+                    </div>
+                    <div class="insight-item">
+                        <span class="insight-label">Savings Progress:</span>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="savings-progress-fill"></div>
+                            <span class="progress-text" id="savings-progress-text">0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="warnings" id="warnings-container"></div>
+            </div>
+        </section>
+
+        <section class="transaction-form-section">
+            <div class="card">
+                <h2>➕ Add Transaction</h2>
+                <form id="transaction-form" class="transaction-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="transaction-type">Type</label>
+                            <select id="transaction-type" required>
+                                <option value="income">Income</option>
+                                <option value="expense">Expense</option>
+                                <option value="saving">Saving</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="transaction-amount">Amount (₹)</label>
+                            <input type="number" id="transaction-amount" placeholder="0.00" min="0" step="0.01"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="transaction-category">Category</label>
+                            <select id="transaction-category" required>
+                                <option value="salary">Salary</option>
+                                <option value="freelance">Freelance</option>
+                                <option value="investment">Investment</option>
+                                <option value="other-income">Other Income</option>
+                                <option value="food">Food & Dining</option>
+                                <option value="transport">Transport</option>
+                                <option value="shopping">Shopping</option>
+                                <option value="entertainment">Entertainment</option>
+                                <option value="bills">Bills & Utilities</option>
+                                <option value="healthcare">Healthcare</option>
+                                <option value="education">Education</option>
+                                <option value="other-expense">Other Expense</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="transaction-date">Date</label>
+                            <input type="date" id="transaction-date" required>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="transaction-note">Note (Optional)</label>
+                            <input type="text" id="transaction-note" placeholder="e.g., Grocery shopping">
+                        </div>
+
+                        <div class="form-group full-width">
+                            <button type="submit" class="btn btn-primary">Add Transaction</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section class="graph-section">
+            <div class="card">
+                <h2>📊 Monthly Expense Overview</h2>
+                <div class="graph-container" id="monthly-graph">
+                    <p class="no-data">No expense data available yet. Start adding transactions!</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="transactions-section">
+            <div class="card">
+                <h2>📝 Recent Transactions</h2>
+                <div class="transactions-list" id="transactions-list">
+                    <p class="no-data">No transactions yet. Add your first transaction above!</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; END TERM PROJECT</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
